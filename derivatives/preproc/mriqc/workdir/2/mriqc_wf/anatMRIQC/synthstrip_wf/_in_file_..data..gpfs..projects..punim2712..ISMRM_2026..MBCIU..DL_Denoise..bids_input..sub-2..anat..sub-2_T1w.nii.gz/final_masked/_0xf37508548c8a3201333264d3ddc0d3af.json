@@ -1,0 +1,26 @@
+[
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/2/mriqc_wf/anatMRIQC/synthstrip_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-2..anat..sub-2_T1w.nii.gz/post_n4/clipped_corrected.nii.gz",
+            "f010e7fe3624d2baacf0344d7f54b666"
+        ]
+    ],
+    [
+        "in_mask",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/2/mriqc_wf/anatMRIQC/synthstrip_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-2..anat..sub-2_T1w.nii.gz/synthstrip/clipped_corrected_desc-brain_mask.nii.gz",
+            "efbe3dfd709288568db1ef1c3400de22"
+        ]
+    ],
+    [
+        "threshold",
+        "0.5000000000"
+    ],
+    [
+        "needed_outputs",
+        [
+            "out_file"
+        ]
+    ]
+]

@@ -1,0 +1,4 @@
+SUBJECT=1 sbatch MRIQC_denoise.slurm
+SUBJECT=2 sbatch MRIQC_denoise.slurm
+SUBJECT=3 sbatch MRIQC_denoise.slurm
+SUBJECT=4 sbatch MRIQC_denoise.slurm

@@ -1,0 +1,19 @@
+[
+    [
+        "dataset_path",
+        "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input"
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/sub-1/anat/sub-1_T1w.nii.gz",
+            "32af5f8d7eea2c3f28149342b4fbc2d5"
+        ]
+    ],
+    [
+        "needed_outputs",
+        [
+            "in_file"
+        ]
+    ]
+]

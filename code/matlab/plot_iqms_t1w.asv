@@ -1,0 +1,146 @@
+function plot_iqms_t1w()
+% Plot normalized MRIQC T1w IQMs across subjects (excluding summary_* and selected metrics)
+% No session folders, no connecting lines
+% -------------------------------------------------------------
+
+baseDir = '/home/tahayori/Desktop/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/';
+
+% Locate MRIQC JSONs recursively
+files = [ dir(fullfile(baseDir, '**', 'sub-*', 'anat', 'sub-*_*T1w.json')); ...
+          dir(fullfile(baseDir, '**', 'sub-*_*T1w.json')) ];
+
+if isempty(files)
+    error('No MRIQC T1w JSONs found under: %s', baseDir);
+end
+
+% Direction map: + = higher better, - = lower better, '' = neutral
+keys = {'cjv','cnr','efc','fber','fwhm$_$avg','fwhm_x','fwhm_y','fwhm_z', ...
+        'inu_med','inu_range','qi_2','snr_csf','snr_gm','snr_wm','snr_total', ...
+        'snrd_csf','snrd_gm','snrd_wm','snrd_total', ...
+        'wm2max', 'rpve_csf','rpve_gm','rpve_wm', ...
+        'icvs_csf','icvs_gm','icvs_wm'};
+vals = {'-','+','-','+','-','-','-','-', ...
+        '-','-','-','+','+','+','+', ...
+        '+','+','+','+', ...
+        '+','-','-','-', ...
+        '','',''};
+dirMap = containers.Map(keys, vals);
+
+% Parse JSONs
+S = struct();
+subs = {};
+for k = 1:numel(files)
+    fp = fullfile(files(k).folder, files(k).name);
+    txt = fileread(fp);
+    J = jsondecode(txt);
+    subj = extractSubj(fp);
+    subj = strrep(subj, '-', '_');  % valid MATLAB field name
+
+    fn = fieldnames(J);
+    for i = 1:numel(fn)
+        f = fn{i};
+        % Exclude unwanted keys
+        if startsWith(f, 'summary_'), continue; end
+        if startsWith(f, 'tpm_'), continue; end
+        if ismember(f, {'qi_1','size_x','size_y','size_z','spacing_x','spacing_y','spacing_z'}), continue; end
+        if strcmp(f, 'bids_meta') || strcmp(f, 'provenance'), continue; end
+
+        v = J.(f);
+        if isnumeric(v) && isscalar(v) && isfinite(v)
+            S.(subj).(f) = double(v);
+        end
+    end
+    subs{end+1} = subj; %#ok<AGROW>
+end
+
+subs = unique(subs);
+% Sort numerically
+subNums = cellfun(@(s) str2double(regexp(s,'\d+','match','once')), subs);
+[~,ord] = sort(subNums);
+subs = subs(ord);
+
+% Common metrics across subjects
+metrics = fieldnames(S.(subs{1}));
+for i = 2:numel(subs)
+    metrics = intersect(metrics, fieldnames(S.(subs{i})));
+end
+metrics = sort(metrics);
+if isempty(metrics)
+    error('No common numeric IQMs across subjects.');
+end
+
+% Value matrix [subjects x metrics]
+nS = numel(subs); nM = numel(metrics);
+V = nan(nS, nM);
+for i = 1:nS
+    for j = 1:nM
+        V(i,j) = S.(subs{i}).(metrics{j});
+    end
+end
+
+% Normalize to [0,1]
+VN = zeros(size(V));
+for j = 1:nM
+    col = V(:,j);
+    if all(~isfinite(col)), VN(:,j) = 0.5; continue; end
+    cmin = min(col); cmax = max(col);
+    if abs(cmax - cmin) < eps
+        VN(:,j) = 0.5;
+    else
+        VN(:,j) = (col - cmin) ./ (cmax - cmin);
+    end
+end
+
+% Labels with +/- signs
+xLabs = metrics;
+for j = 1:nM
+    if isKey(dirMap, metrics{j})
+        tag = dirMap(metrics{j});
+        if any(strcmp(tag, {'+','-'}))
+            xLabs{j} = sprintf('%s%s', metrics{j}, tag);
+        end
+    end
+end
+
+% ---- Plot ----
+figure('Color','w','Position',[100 100 max(800,50*nM) 450]); hold on;
+markers = {'o','s','^','d','v','x','+','p','h'};
+cols = lines(nS);
+
+for i = 1:nS
+    scatter(1:nM, VN(i,:), 60, 'Marker', markers{mod(i-1,numel(markers))+1}, ...
+        'MarkerEdgeColor', cols(i,:), 'MarkerFaceColor', 'none', ...
+        'DisplayName', strrep(subs{i}, '_','-'));
+end
+
+xlim([0.5 nM+0.5]);
+ylim([-0.05 1.05]);
+set(gca,'XTick',1:nM,'XTickLabel',xLabs);
+xtickangle(60);
+ylabel('Normalized IQM (0–1)');
+title('MRIQC T1w IQMs (normalized across subjects)');
+grid on; box off;
+leg = legend('Location','bestoutside');
+title(leg,'Subject'); % fixed legend title
+
+% Save
+outPng = fullfile(baseDir, 'iqm_overview_T1w.png');
+exportgraphics(gcf, outPng, 'Resolution', 200);
+fprintf('Saved: %s\n', outPng);
+end
+
+function s = extractSubj(fp)
+% Extract 'sub-N' from filename or path
+m = regexp(fp, '(sub-\d+)', 'tokens', 'once');
+if ~isempty(m)
+    s = m{1};
+else
+    [~,nm] = fileparts(fp);
+    m = regexp(nm, '(sub-\d+)', 'tokens', 'once');
+    if ~isempty(m)
+        s = m{1};
+    else
+        s = 'sub_unknown';
+    end
+end
+end

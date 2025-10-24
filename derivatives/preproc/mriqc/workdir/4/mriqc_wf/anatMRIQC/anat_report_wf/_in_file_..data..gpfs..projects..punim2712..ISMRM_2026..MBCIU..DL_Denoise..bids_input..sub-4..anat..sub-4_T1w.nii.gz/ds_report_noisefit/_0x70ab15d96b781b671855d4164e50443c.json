@@ -1,0 +1,36 @@
+[
+    [
+        "base_directory",
+        "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/4/reportlets"
+    ],
+    [
+        "check_hdr",
+        true
+    ],
+    [
+        "datatype",
+        "figures"
+    ],
+    [
+        "desc",
+        "noisefit"
+    ],
+    [
+        "in_file",
+        [
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/4/mriqc_wf/anatMRIQC/ComputeIQMs/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-4..anat..sub-4_T1w.nii.gz/ComputeQI2/qi2_plot.svg",
+                "661f63a20e3e21a1c61773a639ae9cd6"
+            ]
+        ]
+    ],
+    [
+        "source_file",
+        [
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/sub-4/anat/sub-4_T1w.nii.gz",
+                "00ebdf80a48c87bf587db395cd692752"
+            ]
+        ]
+    ]
+]

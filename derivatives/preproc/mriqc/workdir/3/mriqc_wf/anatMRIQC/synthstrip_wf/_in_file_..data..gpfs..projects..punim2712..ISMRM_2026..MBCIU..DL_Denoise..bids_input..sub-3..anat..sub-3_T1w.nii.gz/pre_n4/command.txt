@@ -1,0 +1,1 @@
+N4BiasFieldCorrection -d 3 --input-image /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/3/mriqc_wf/anatMRIQC/synthstrip_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-3..anat..sub-3_T1w.nii.gz/pre_clip/clipped.nii.gz --output clipped_corrected.nii.gz -r

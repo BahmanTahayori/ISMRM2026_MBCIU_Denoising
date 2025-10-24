@@ -1,0 +1,36 @@
+[
+    [
+        "base_directory",
+        "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/3/reportlets"
+    ],
+    [
+        "check_hdr",
+        true
+    ],
+    [
+        "datatype",
+        "figures"
+    ],
+    [
+        "desc",
+        "norm"
+    ],
+    [
+        "in_file",
+        [
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/3/mriqc_wf/anatMRIQC/SpatialNormalization/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-3..anat..sub-3_T1w.nii.gz/SpatialNormalization/report.svg",
+                "99532bfb3d028e2879de37f0e456b154"
+            ]
+        ]
+    ],
+    [
+        "source_file",
+        [
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/sub-3/anat/sub-3_T1w.nii.gz",
+                "2c9ceca481520c77c35b8953848ea92d"
+            ]
+        ]
+    ]
+]

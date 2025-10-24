@@ -1,0 +1,373 @@
+[
+    {
+        "group": 1,
+        "imports": [],
+        "name": "00_datalad_get",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "00_datalad_get"
+        ],
+        "name": "01_conform",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "00_datalad_get"
+        ],
+        "name": "02_metadata",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform"
+        ],
+        "name": "03_pre_clip",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform"
+        ],
+        "name": "04_RotationMask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform"
+        ],
+        "name": "05_PlotMosaicNoise",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "03_pre_clip"
+        ],
+        "name": "06_pre_n4",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "05_PlotMosaicNoise"
+        ],
+        "name": "07_ds_report_background",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "06_pre_n4"
+        ],
+        "name": "08_synthstrip",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "03_pre_clip",
+            "08_synthstrip"
+        ],
+        "name": "09_post_n4",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "08_synthstrip"
+        ],
+        "name": "10_smoothness",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "08_synthstrip"
+        ],
+        "name": "11_PlotMosaicZoomed",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "08_synthstrip"
+        ],
+        "name": "12_PlotBrainmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "09_post_n4"
+        ],
+        "name": "13_final_inu",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "08_synthstrip",
+            "09_post_n4"
+        ],
+        "name": "14_final_masked",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "00_datalad_get",
+            "08_synthstrip",
+            "09_post_n4"
+        ],
+        "name": "15_SpatialNormalization",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "11_PlotMosaicZoomed"
+        ],
+        "name": "16_ds_report_zoomed",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "12_PlotBrainmask"
+        ],
+        "name": "17_ds_report_bmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "15_SpatialNormalization",
+            "09_post_n4"
+        ],
+        "name": "18_tpms_std2t1w",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "15_SpatialNormalization"
+        ],
+        "name": "19_ds_report_norm",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "18_tpms_std2t1w",
+            "09_post_n4"
+        ],
+        "name": "20_Enhance",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "18_tpms_std2t1w"
+        ],
+        "name": "21_format_tpm_names",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "08_synthstrip",
+            "20_Enhance"
+        ],
+        "name": "22_Grad",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "08_synthstrip",
+            "20_Enhance"
+        ],
+        "name": "23_apply_mask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "08_synthstrip",
+            "22_Grad"
+        ],
+        "name": "24_GradientThreshold",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "08_synthstrip",
+            "23_apply_mask",
+            "21_format_tpm_names"
+        ],
+        "name": "25_segmentation",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "15_SpatialNormalization",
+            "24_GradientThreshold"
+        ],
+        "name": "26_ArtifactMask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "24_GradientThreshold"
+        ],
+        "name": "27_PlotHeadmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "09_post_n4",
+            "25_segmentation"
+        ],
+        "name": "28_harmonize",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "25_segmentation"
+        ],
+        "name": "29_PlotSegmentation",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "00_datalad_get",
+            "04_RotationMask",
+            "26_ArtifactMask"
+        ],
+        "name": "30_provenance",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "26_ArtifactMask"
+        ],
+        "name": "31_ComputeQI2",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "26_ArtifactMask"
+        ],
+        "name": "32_PlotAirmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "26_ArtifactMask"
+        ],
+        "name": "33_PlotArtmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "27_PlotHeadmask"
+        ],
+        "name": "34_ds_report_headmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "01_conform",
+            "28_harmonize",
+            "10_smoothness",
+            "18_tpms_std2t1w",
+            "09_post_n4",
+            "24_GradientThreshold",
+            "25_segmentation",
+            "04_RotationMask",
+            "26_ArtifactMask"
+        ],
+        "name": "35_measures",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "29_PlotSegmentation"
+        ],
+        "name": "36_ds_report_segm",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "31_ComputeQI2"
+        ],
+        "name": "37_ds_report_noisefit",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "32_PlotAirmask"
+        ],
+        "name": "38_ds_report_airmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "33_PlotArtmask"
+        ],
+        "name": "39_ds_report_artmask",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "00_datalad_get",
+            "02_metadata",
+            "30_provenance",
+            "31_ComputeQI2",
+            "35_measures"
+        ],
+        "name": "40_datasink",
+        "size": 1
+    },
+    {
+        "group": 1,
+        "imports": [
+            "40_datasink"
+        ],
+        "name": "41_UploadMetrics",
+        "size": 1
+    }
+]

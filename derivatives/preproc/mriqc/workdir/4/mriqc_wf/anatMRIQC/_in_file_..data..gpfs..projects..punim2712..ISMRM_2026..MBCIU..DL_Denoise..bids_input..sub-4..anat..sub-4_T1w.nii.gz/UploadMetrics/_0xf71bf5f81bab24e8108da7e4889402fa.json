@@ -1,0 +1,27 @@
+[
+    [
+        "auth_token",
+        "8sSYVI0XjFqacEMZ8wF4"
+    ],
+    [
+        "endpoint",
+        "https://mriqc.nimh.nih.gov:443/api/v1"
+    ],
+    [
+        "in_iqms",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/sub-4/anat/sub-4_T1w.json",
+            "e80b272660988bb685313e691176c8a8"
+        ]
+    ],
+    [
+        "strict",
+        false
+    ],
+    [
+        "needed_outputs",
+        [
+            "api_id"
+        ]
+    ]
+]

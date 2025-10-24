@@ -1,0 +1,33 @@
+[
+    [
+        "bids_dir",
+        null
+    ],
+    [
+        "bids_validate",
+        true
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/sub-3/anat/sub-3_T1w.nii.gz",
+            "2c9ceca481520c77c35b8953848ea92d"
+        ]
+    ],
+    [
+        "index_db",
+        "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/3/.bids_db-20251023-160418_9a589684-0adf-4bf2-9e9a-fb2d13f9ce73"
+    ],
+    [
+        "needed_outputs",
+        [
+            "acquisition",
+            "out_dict",
+            "reconstruction",
+            "run",
+            "session",
+            "subject",
+            "task"
+        ]
+    ]
+]

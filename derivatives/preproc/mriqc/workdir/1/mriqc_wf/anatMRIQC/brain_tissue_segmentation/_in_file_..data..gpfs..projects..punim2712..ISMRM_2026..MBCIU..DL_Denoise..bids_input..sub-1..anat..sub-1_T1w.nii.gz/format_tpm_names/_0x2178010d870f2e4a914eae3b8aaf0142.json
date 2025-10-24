@@ -1,0 +1,42 @@
+[
+    [
+        "execution",
+        [
+            [
+                "keep_inputs",
+                true
+            ],
+            [
+                "remove_unnecessary_outputs",
+                false
+            ]
+        ]
+    ],
+    [
+        "function_str",
+        "def _format_tpm_names(in_files, fname_string=None):\n    from pathlib import Path\n    import nibabel as nb\n    import glob\n\n    out_path = Path.cwd().absolute()\n\n    # copy files to cwd and rename iteratively\n    for count, fname in enumerate(in_files):\n        img = nb.load(fname)\n        extension = \"\".join(Path(fname).suffixes)\n        out_fname = f\"priors_{1 + count:02}{extension}\"\n        nb.save(img, Path(out_path, out_fname))\n\n    if fname_string is None:\n        fname_string = f\"priors_%02d{extension}\"\n\n    out_files = [str(prior) for prior in glob.glob(str(Path(out_path, f\"priors*{extension}\")))]\n\n    # return path with c-style format string for Atropos\n    file_format = str(Path(out_path, fname_string))\n    return file_format, out_files\n"
+    ],
+    [
+        "in_files",
+        [
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/1/mriqc_wf/anatMRIQC/SpatialNormalization/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-1..anat..sub-1_T1w.nii.gz/tpms_std2t1w/mapflow/_tpms_std2t1w0/tpl-MNI152NLin2009cAsym_res-01_label-CSF_probseg_trans.nii.gz",
+                "cef368cc58de2b841c74495568dfe84a"
+            ],
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/1/mriqc_wf/anatMRIQC/SpatialNormalization/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-1..anat..sub-1_T1w.nii.gz/tpms_std2t1w/mapflow/_tpms_std2t1w1/tpl-MNI152NLin2009cAsym_res-01_label-GM_probseg_trans.nii.gz",
+                "ed09908755a57c3704378d47dd592c8a"
+            ],
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/1/mriqc_wf/anatMRIQC/SpatialNormalization/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-1..anat..sub-1_T1w.nii.gz/tpms_std2t1w/mapflow/_tpms_std2t1w2/tpl-MNI152NLin2009cAsym_res-01_label-WM_probseg_trans.nii.gz",
+                "bee075436b738d84074eade55e7b733f"
+            ]
+        ]
+    ],
+    [
+        "needed_outputs",
+        [
+            "file_format"
+        ]
+    ]
+]
