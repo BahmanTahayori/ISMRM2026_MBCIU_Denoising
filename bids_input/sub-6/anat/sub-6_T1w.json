@@ -1,0 +1,22 @@
+{
+	"Modality": "MR",
+	"ImagingFrequency": 0,
+	"Manufacturer": "Siemens",
+	"InstitutionName": "University of Melbourne",
+	"SeriesDescription": "Processed_t1_mean2",
+	"ProtocolName": "Processed_t1_mean2",
+	"ImageType": ["DERIVED", "SECONDARY"],
+	"RawImage": false,
+	"SeriesNumber": 38,
+	"SliceThickness": 0.4,
+	"MultibandAccelerationFactor": 400,
+	"ImageOrientationPatientDICOM": [
+		-0.998538,
+		-0.053237,
+		-0.009319,
+		0.052127,
+		-0.994197,
+		0.094104	],
+	"ConversionSoftware": "dcm2niix",
+	"ConversionSoftwareVersion": "v1.0.20230411"
+}
