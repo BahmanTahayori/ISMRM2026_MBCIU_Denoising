@@ -1,0 +1,26 @@
+[
+    [
+        "border_mm",
+        1
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5/mriqc_wf/anatMRIQC/synthstrip_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-5..anat..sub-5_T1w.nii.gz/pre_n4/clipped_corrected.nii.gz",
+            "46fb5335bfa8133555e8110185f9320e"
+        ]
+    ],
+    [
+        "model",
+        [
+            "/opt/freesurfer/models/synthstrip.1.pt",
+            "70e06a1ec8a12da212780f597eba2031"
+        ]
+    ],
+    [
+        "needed_outputs",
+        [
+            "out_mask"
+        ]
+    ]
+]

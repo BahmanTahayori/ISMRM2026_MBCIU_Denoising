@@ -1,0 +1,36 @@
+[
+    [
+        "base_directory",
+        "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/7/reportlets"
+    ],
+    [
+        "check_hdr",
+        true
+    ],
+    [
+        "datatype",
+        "figures"
+    ],
+    [
+        "desc",
+        "zoomed"
+    ],
+    [
+        "in_file",
+        [
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/7/mriqc_wf/anatMRIQC/anat_report_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-7..anat..sub-7_T1w.nii.gz/PlotMosaicZoomed/mosaic.svg",
+                "a4cd1d9c99e3f5acdf06dc97674ff2bb"
+            ]
+        ]
+    ],
+    [
+        "source_file",
+        [
+            [
+                "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/sub-7/anat/sub-7_T1w.nii.gz",
+                "022ae48391193e4b7b3d2eb3dc24cd3d"
+            ]
+        ]
+    ]
+]

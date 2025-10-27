@@ -1,0 +1,23 @@
+[
+    [
+        "air_msk",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5/mriqc_wf/anatMRIQC/AirMaskWorkflow/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-5..anat..sub-5_T1w.nii.gz/ArtifactMask/sub-5_T1w_conformed.nii_hat.nii.gz",
+            "2a983492c061b510ad17048213cd3117"
+        ]
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5/mriqc_wf/anatMRIQC/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-5..anat..sub-5_T1w.nii.gz/conform/sub-5_T1w_conformed.nii.gz",
+            "d094ca504af3c5b53e96c21e3d630c4d"
+        ]
+    ],
+    [
+        "needed_outputs",
+        [
+            "out_file",
+            "qi2"
+        ]
+    ]
+]

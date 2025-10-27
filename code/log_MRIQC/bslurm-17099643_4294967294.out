@@ -1,0 +1,53 @@
+BIDS directory=
+Output directory=/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/
+SIF directory=/data/gpfs/projects/punim2712/MRI_data_train/docker_images/mriqc_23.1.0.sif
+Subject=5
+************************
+No_Proc=4
+Omp=2
+apptainer run --cleanenv --bind /data/gpfs/projects/punim2712:/data/gpfs/projects/punim2712 /data/gpfs/projects/punim2712/MRI_data_train/docker_images/mriqc_23.1.0.sif /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/ /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/ participant --participant-label 5 -w /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5/ --nprocs 4 --omp-nthreads 2 --bids-database-wipe -m T1w --verbose-report
+251027-12:51:12,914 cli IMPORTANT:
+	 
+    Running MRIQC version 23.1.0:
+      * BIDS dataset path: /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input.
+      * Output folder: /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc.
+      * Analysis levels: ['participant'].
+
+251027-12:51:21,913 cli WARNING:
+	 IMPORTANT: Anonymized quality metrics (IQMs) will be submitted to MRIQC's metrics repository. Submission of IQMs can be disabled using the ``--no-sub`` argument. Please visit https://mriqc.readthedocs.io/en/latest/dsa.html to revise MRIQC's Data Sharing Agreement.
+251027-13:12:52,259 nipype.interface WARNING:
+	 QC metrics upload failed to create an ID for the record uplOADED. rEsponse from server follows: {"_status": "ERR", "_issues": {"bids_meta": {"VariableFlipAngleFlag": "must be of string type"}}, "_error": {"code": 422, "message": "Insertion failure: 1 document(s) contain(s) error(s)"}}
+251027-13:12:52,261 nipype.interface WARNING:
+	 QC metrics failed to upload. Status 422: {"_status": "ERR", "_issues": {"bids_meta": {"VariableFlipAngleFlag": "must be of string type"}}, "_error": {"code": 422, "message": "Insertion failure: 1 document(s) contain(s) error(s)"}}
+251027-13:12:55,346 cli WARNING:
+	 IMPORTANT: Anonymized quality metrics (IQMs) will be submitted to MRIQC's metrics repository. Submission of IQMs can be disabled using the ``--no-sub`` argument. Please visit https://mriqc.readthedocs.io/en/latest/dsa.html to revise MRIQC's Data Sharing Agreement.
+251027-13:12:55,902 cli IMPORTANT:
+	 Participant level finished successfully.
+Job ID           : 17099643
+Cluster          : spartan
+User/Project     : tahayori/punim2712
+Nodes            : 1
+Wall-clock time  : 00:22:00 / 01:00:00
+
+Displaying overall resources usage from 2025-10-27 12:50:57 to 2025-10-27 13:12:57:
+
+NODE            CPU#        TOT%   ( USR   / SYS   / WIO   / IDLE  ) 
+
+spartan-bm070 : 
+                CPU# 1    : 38.0   (   6.0 /  32.0 /   0.0 /  62.0 ) 
+                CPU# 2    : 80.0   (  77.2 /   2.7 /   0.0 /  20.0 ) 
+                CPU# 3    : 37.9   (   5.7 /  32.2 /   0.0 /  62.1 ) 
+                CPU# 4    : 61.7   (  58.3 /   3.4 /   0.1 /  38.2 ) 
+
+
+Allocated CPUs            : 4    
+  CPUs with usage <25%    : 0    
+  CPUs with usage <50%    : 2    
+  CPUs with usage >50%    : 2    
+
+Memory used (RAM)         : 8.4%  [11567MB of 137439MB]
+
+--------------------------------------------
+
+************************
+The algorithm took approximately  00:21:53 (hh:mm:ss) to complete the preprocessing task.

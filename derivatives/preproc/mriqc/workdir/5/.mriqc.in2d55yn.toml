@@ -1,0 +1,69 @@
+[environment]
+cpu_count = 128
+exec_env = "singularity"
+free_mem = 702.9
+overcommit_policy = "heuristic"
+overcommit_limit = "50%"
+nipype_version = "1.8.6"
+templateflow_version = "0.8.1"
+total_memory = 1006.8801345825195
+version = "23.1.0"
+
+[execution]
+ants_float = false
+bids_dir = "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input"
+bids_database_dir = "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5/.bids_db-20251027-125104_f4a51540-20a5-4fe5-b54b-8daad29ed1f0"
+bids_database_wipe = true
+cwd = "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/code"
+debug = false
+dry_run = false
+dsname = "<unset>"
+float32 = true
+layout = "BIDS Layout: ...26/MBCIU/DL_Denoise/bids_input | Subjects: 1 | Sessions: 0 | Runs: 0"
+log_dir = "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/logs"
+log_level = 25
+modalities = [ "T1w",]
+no_sub = false
+notrack = false
+output_dir = "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc"
+participant_label = [ "5",]
+pdb = false
+reports_only = false
+resource_monitor = false
+run_uuid = "20251027-125104_f4a51540-20a5-4fe5-b54b-8daad29ed1f0"
+templateflow_home = "/home/tahayori/.cache/templateflow"
+upload_strict = false
+verbose_reports = true
+webapi_token = "8sSYVI0XjFqacEMZ8wF4"
+webapi_url = "https://mriqc.nimh.nih.gov:443/api/v1"
+work_dir = "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5"
+write_graph = false
+
+[workflow]
+analysis_level = [ "participant",]
+biggest_file_gb = 0.0657945005223155
+deoblique = false
+despike = false
+fd_thres = 0.2
+fd_radius = 50
+fft_spikes_detector = false
+species = "human"
+template_id = "MNI152NLin2009cAsym"
+
+[nipype]
+crashfile_format = "txt"
+get_linked_libs = false
+local_hash_check = true
+nprocs = 4
+omp_nthreads = 2
+plugin = "MultiProc"
+remove_node_directories = false
+resource_monitor = false
+stop_on_first_crash = true
+
+[workflow.inputs]
+T1w = [ "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/sub-5/anat/sub-5_T1w.nii.gz",]
+
+[nipype.plugin_args]
+maxtasksperchild = 1
+raise_insufficient = false

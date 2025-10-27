@@ -1,0 +1,26 @@
+[
+    [
+        "function_str",
+        "def _enhance(in_file, wm_tpm, out_file=None):\n    import numpy as np\n    import nibabel as nb\n    from mriqc.workflows.utils import generate_filename\n\n    imnii = nb.load(in_file)\n    data = imnii.get_fdata(dtype=np.float32)\n    range_max = np.percentile(data[data > 0], 99.98)\n    excess = data > range_max\n\n    wm_prob = nb.load(wm_tpm).get_fdata()\n    wm_prob[wm_prob < 0] = 0  # Ensure no negative values\n    wm_prob[excess] = 0  # Ensure no outliers are considered\n\n    # Calculate weighted mean and standard deviation\n    wm_mu = np.average(data, weights=wm_prob)\n    wm_sigma = np.sqrt(np.average((data - wm_mu) ** 2, weights=wm_prob))\n\n    # Resample signal excess pixels\n    data[excess] = np.random.normal(loc=wm_mu, scale=wm_sigma, size=excess.sum())\n\n    out_file = out_file or str(generate_filename(in_file, suffix=\"enhanced\").absolute())\n    nb.Nifti1Image(data, imnii.affine, imnii.header).to_filename(out_file)\n    return out_file\n"
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/6/mriqc_wf/anatMRIQC/synthstrip_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-6..anat..sub-6_T1w.nii.gz/post_n4/clipped_corrected.nii.gz",
+            "9a83dbec78cc212a82f0017878fbef16"
+        ]
+    ],
+    [
+        "wm_tpm",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/6/mriqc_wf/anatMRIQC/SpatialNormalization/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-6..anat..sub-6_T1w.nii.gz/tpms_std2t1w/mapflow/_tpms_std2t1w2/tpl-MNI152NLin2009cAsym_res-01_label-WM_probseg_trans.nii.gz",
+            "54e394ac9ee208309764efc5293ac6d8"
+        ]
+    ],
+    [
+        "needed_outputs",
+        [
+            "out_file"
+        ]
+    ]
+]

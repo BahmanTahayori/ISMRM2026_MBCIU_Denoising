@@ -1,0 +1,26 @@
+[
+    [
+        "brainmask",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5/mriqc_wf/anatMRIQC/synthstrip_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-5..anat..sub-5_T1w.nii.gz/synthstrip/clipped_corrected_desc-brain_mask.nii.gz",
+            "92f17b2c47a541dcd1a4c3fbdf69900f"
+        ]
+    ],
+    [
+        "function_str",
+        "def image_gradient(in_file, brainmask, sigma=4.0, out_file=None):\n    \"\"\"Computes the magnitude gradient of an image using numpy\"\"\"\n    import nibabel as nb\n    import numpy as np\n    from scipy.ndimage import gaussian_gradient_magnitude as gradient\n    from mriqc.workflows.utils import generate_filename\n\n    imnii = nb.load(in_file)\n    mask = np.bool_(nb.load(brainmask).dataobj)\n    data = imnii.get_fdata(dtype=np.float32)\n    datamax = np.percentile(data.reshape(-1), 99.5)\n    data *= 100 / datamax\n    data[mask] = 100\n\n    zooms = np.array(imnii.header.get_zooms()[:3])\n    sigma_xyz = 2 - zooms / min(zooms)\n    grad = gradient(data, sigma * sigma_xyz)\n    gradmax = np.percentile(grad.reshape(-1), 99.5)\n    grad *= 100.0\n    grad /= gradmax\n    grad[mask] = 100\n\n    out_file = out_file or str(generate_filename(in_file, suffix=\"grad\").absolute())\n    nb.Nifti1Image(grad, imnii.affine, imnii.header).to_filename(out_file)\n    return out_file\n"
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/5/mriqc_wf/anatMRIQC/HeadMaskWorkflow/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-5..anat..sub-5_T1w.nii.gz/Enhance/clipped_corrected_enhanced.nii.gz",
+            "f734088cf72d02c8fe0a5eaf9a943d40"
+        ]
+    ],
+    [
+        "needed_outputs",
+        [
+            "out_file"
+        ]
+    ]
+]

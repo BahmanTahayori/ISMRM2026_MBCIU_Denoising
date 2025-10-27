@@ -1,0 +1,30 @@
+[
+    [
+        "erodemsk",
+        true
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/7/mriqc_wf/anatMRIQC/synthstrip_wf/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-7..anat..sub-7_T1w.nii.gz/post_n4/clipped_corrected.nii.gz",
+            "8f6c426d56b1e45d1c7801ff48dd9b60"
+        ]
+    ],
+    [
+        "thresh",
+        "0.9000000000"
+    ],
+    [
+        "wm_mask",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/7/mriqc_wf/anatMRIQC/brain_tissue_segmentation/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-7..anat..sub-7_T1w.nii.gz/segmentation/segment_03.nii.gz",
+            "aae9a27e03ce1fc53f0e53c1cb5949ff"
+        ]
+    ],
+    [
+        "needed_outputs",
+        [
+            "out_file"
+        ]
+    ]
+]

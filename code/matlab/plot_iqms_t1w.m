@@ -110,11 +110,12 @@ end
 
 % ---- Plot ----
 figure('Color','w','Position',[100 100 max(800,50*nM) 450]); hold on;
-markers = {'o','s','^','d','v','x','+','p','h'};
+markers = {'o','s','^','d','v','<','>','p','h','x','+'};
 cols = lines(nS);
 
 % Map subjects to custom legend names
-legendNames = {'mean','sm2','sm3','sm4'};
+%legendNames = {'mean 8','sm2','sm3','sm4', '1st', 'mean 2', 'mean 4'};
+legendNames = {'mean 8','sm2','sm4', '1st', 'mean 2', 'mean 4'};
 
 for j = 1:nM
     % Determine which subject is "best" for this IQM

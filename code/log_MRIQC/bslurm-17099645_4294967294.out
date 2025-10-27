@@ -1,0 +1,49 @@
+BIDS directory=
+Output directory=/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/
+SIF directory=/data/gpfs/projects/punim2712/MRI_data_train/docker_images/mriqc_23.1.0.sif
+Subject=7
+************************
+No_Proc=4
+Omp=2
+apptainer run --cleanenv --bind /data/gpfs/projects/punim2712:/data/gpfs/projects/punim2712 /data/gpfs/projects/punim2712/MRI_data_train/docker_images/mriqc_23.1.0.sif /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input/ /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/ participant --participant-label 7 -w /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/7/ --nprocs 4 --omp-nthreads 2 --bids-database-wipe -m T1w --verbose-report
+251027-12:51:12,671 cli IMPORTANT:
+	 
+    Running MRIQC version 23.1.0:
+      * BIDS dataset path: /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/bids_input.
+      * Output folder: /data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc.
+      * Analysis levels: ['participant'].
+
+251027-12:51:20,678 cli WARNING:
+	 IMPORTANT: Anonymized quality metrics (IQMs) will be submitted to MRIQC's metrics repository. Submission of IQMs can be disabled using the ``--no-sub`` argument. Please visit https://mriqc.readthedocs.io/en/latest/dsa.html to revise MRIQC's Data Sharing Agreement.
+251027-13:10:35,994 cli WARNING:
+	 IMPORTANT: Anonymized quality metrics (IQMs) will be submitted to MRIQC's metrics repository. Submission of IQMs can be disabled using the ``--no-sub`` argument. Please visit https://mriqc.readthedocs.io/en/latest/dsa.html to revise MRIQC's Data Sharing Agreement.
+251027-13:10:36,420 cli IMPORTANT:
+	 Participant level finished successfully.
+Job ID           : 17099645
+Cluster          : spartan
+User/Project     : tahayori/punim2712
+Nodes            : 1
+Wall-clock time  : 00:19:40 / 01:00:00
+
+Displaying overall resources usage from 2025-10-27 12:50:57 to 2025-10-27 13:10:37:
+
+NODE            CPU#        TOT%   ( USR   / SYS   / WIO   / IDLE  ) 
+
+spartan-bm190 : 
+                CPU# 1    : 13.9   (  13.2 /   0.7 /   0.0 /  86.1 ) 
+                CPU# 2    : 73.7   (  71.3 /   2.4 /   0.0 /  26.3 ) 
+                CPU# 3    : 24.6   (  23.7 /   0.9 /   0.0 /  75.4 ) 
+                CPU# 4    : 42.1   (  40.2 /   1.9 /   0.1 /  57.8 ) 
+
+
+Allocated CPUs            : 4    
+  CPUs with usage <25%    : 2    
+  CPUs with usage <50%    : 1    
+  CPUs with usage >50%    : 1    
+
+Memory used (RAM)         : 8.5%  [11665MB of 137439MB]
+
+--------------------------------------------
+
+************************
+The algorithm took approximately  00:19:33 (hh:mm:ss) to complete the preprocessing task.

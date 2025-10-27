@@ -1,0 +1,35 @@
+[
+    [
+        "dtype",
+        "int16"
+    ],
+    [
+        "in_file",
+        [
+            "/data/gpfs/projects/punim2712/ISMRM_2026/MBCIU/DL_Denoise/derivatives/preproc/mriqc/workdir/6/mriqc_wf/anatMRIQC/_in_file_..data..gpfs..projects..punim2712..ISMRM_2026..MBCIU..DL_Denoise..bids_input..sub-6..anat..sub-6_T1w.nii.gz/conform/sub-6_T1w_conformed.nii.gz",
+            "a44a3d9b9ef7e7b86268b23faf710e36"
+        ]
+    ],
+    [
+        "invert",
+        false
+    ],
+    [
+        "nonnegative",
+        true
+    ],
+    [
+        "p_max",
+        "99.9000000000"
+    ],
+    [
+        "p_min",
+        "10.0000000000"
+    ],
+    [
+        "needed_outputs",
+        [
+            "out_file"
+        ]
+    ]
+]
